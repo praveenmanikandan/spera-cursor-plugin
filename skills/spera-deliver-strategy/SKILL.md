@@ -1,6 +1,6 @@
 ---
 name: spera-deliver-strategy
-description: Deliver a verified Spera strategy across authoring, exact-revision backtesting, project knowledge, and artifact documentation through the remote Spera MCP server. Use when Claude Code, Codex, or Cursor must complete a strategy handoff with durable cross-client continuity and evidence receipts. Composes the dedicated Spera skills and stops before deployment or bot lifecycle actions.
+description: Deliver a verified Spera strategy across authoring, exact-revision backtesting, project knowledge, and artifact documentation through the remote Spera MCP server. Use when ChatGPT, Claude, Codex, Cursor, or another MCP client must complete a strategy handoff with durable cross-client continuity and evidence receipts. Composes the dedicated Spera skills and stops before deployment or bot lifecycle actions.
 metadata:
   spera-contract: ">=1.0 <2.0"
 ---
@@ -10,6 +10,9 @@ metadata:
 Read and follow `spera-foundations`, `spera-build-strategy`, `spera-run-backtest`,
 `spera-update-project-knowledge`, and `spera-write-documentation`. Use only the parts required by the
 user's delivery request.
+
+If no `spera_*` tool is available, Spera is installed but not connected. Stop, give the user the connect
+steps for their app from `spera-foundations`, and continue their request once they have signed in.
 
 ## Deliver through one durable workflow
 
@@ -30,7 +33,7 @@ user's delivery request.
    `spera_study_evaluate` exactly once. Hand off the sealed verdict with its power caveat and integrity
    list — never a Sharpe alone. If quota blocks a run, stop and tell the user.
 4. Research the manifest before project content. Apply ordinary knowledge once, or propose and obtain
-   explicit acceptance for `STRATEGY.md`. Keep revision-pinned citations and receipts.
+   explicit acceptance for `INSTRUCTIONS.md`. Keep revision-pinned citations and receipts.
 5. Read then apply exact artifact documentation once. Include compile/backtest statements only when the
    same workflow contains the matching receipts and the document names their receipt IDs.
 
