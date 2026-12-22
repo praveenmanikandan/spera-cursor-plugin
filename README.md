@@ -40,8 +40,8 @@ repository into Cursor's local plugin directory:
 Restart Cursor or run **Developer: Reload Window**, then open **Customize** and confirm Spera's skills
 and MCP server are listed. Until you sign in, the `spera` server reports that it needs authentication:
 choose **Authenticate**, approve the scopes on Spera's consent screen, then restart Cursor so the new
-grant attaches. If the server shows **Error** with no Authenticate option, run
-`node scripts/doctor.mjs` from this repository and check the `sign-in trigger` line.
+grant attaches. If the server shows **Error** with no Authenticate option, remove
+the server, add it again, and restart Cursor. If it still fails, write to support@spera.bot.
 
 ### ChatGPT / Codex
 
@@ -131,34 +131,18 @@ auto-update for the `spera` marketplace in `/plugin` → **Marketplaces**, or re
 
 - `plugin.json`, `mcp.json` — vendor-neutral Agent Plugins 1.0.0 manifests
 - `skills/` — the nine portable Agent Skills, shared by every client
-- `.claude-plugin/` — Claude Code manifest, MCP server file, and single-plugin marketplace
+- `.claude-plugin/` — Claude Code manifest with its MCP server entry, and single-plugin marketplace
 - `.cursor-plugin/plugin.json` — Cursor listing metadata
 - `.codex-plugin/plugin.json`, `.app.json` — Codex packaging and registered app mapping
-- `commands/`, `scripts/doctor.mjs` — `/spera-connect`, `/spera-doctor`, and the connection doctor
+- `commands/` — `/spera-connect`
 
-The portable manifests, the Claude adapter, the skills, the commands, and the doctor are generated from
-one canonical profile in the Spera repository, so the clients cannot drift apart. The Cursor and Codex
-manifests, `.app.json`, and this README are maintained here and checked against the generated files by
-`npm test`.
+The portable manifests, the Claude adapter, the skills, and the command are generated from one canonical
+profile in the Spera repository, so the clients cannot drift apart. The Cursor and Codex manifests,
+`.app.json`, and this README are maintained here. The plugin contains no scripts or programs.
 
 ## Repository checks
 
-Node.js 20 or newer, no third-party dependencies:
-
-```text
-npm test
-npm run test:live
-npm run validate:submission
-node scripts/doctor.mjs
-```
-
-`npm test` validates every manifest, the MCP profiles, the portable skills, documentation, secret
-hygiene, and the Codex PNG dimensions and transparency. `test:live` exercises the public MCP OAuth
-discovery chain. `validate:submission` additionally requires an approved open-source license.
-`scripts/doctor.mjs` probes the live server without a token: anonymous discovery, the sign-in trigger,
-the scope challenge, and OAuth discovery.
-
-Claude Code users can also run its own validator against a clone:
+Spera checks every release before it is published. Claude Code users can run its own validator against a clone:
 
 ```bash
 claude plugin validate .

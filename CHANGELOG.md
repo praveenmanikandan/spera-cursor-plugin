@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.6 - 2026-12-23
+
+- **Meets the Claude plugin directory's rules.** The directory refused 1.1.5. The plugin now contains no
+  scripts or programs, and its command no longer pre-approves any tools, so Claude asks before each one.
+- Remove `/spera-doctor` and `scripts/`. `/spera-connect` covers connecting and fixing a sign-in.
+- Claude's server entry moved into `.claude-plugin/plugin.json`. The address is unchanged.
+- The Cursor logo is now the PNG version. Cursor and ChatGPT connect exactly as before.
+
 ## 1.1.5 - 2026-12-23
 
 - **Claude can connect.** The Claude server file no longer sends `X-Spera-MCP-Mode`. Claude copied the

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "spera": {
-      "type": "http",
-      "url": "https://api.spera.bot/mcp?mode=authoring"
-    }
-  }
-}
