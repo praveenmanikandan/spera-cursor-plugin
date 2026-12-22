@@ -1,6 +1,6 @@
 ---
 name: spera-foundations
-description: Safely connect to Spera, inspect authorized projects and artifacts, resume durable workflows, and enforce Spera MCP authorization, revision, citation, receipt, retry, polling, and stopping rules. Use for Spera MCP setup or shared behavior behind strategy, module, custom-node, backtest, project-knowledge, documentation, or delivery workflows in Claude Code, Codex, or Cursor. Never use it for bots, Fleet, deployment, exchange credentials, or trading lifecycle actions.
+description: Safely connect to Spera, inspect authorized projects and artifacts, resume durable workflows, and enforce Spera MCP authorization, revision, citation, receipt, retry, polling, and stopping rules. Use for Spera MCP setup or shared behavior behind strategy, module, custom-node, backtest, project-knowledge, documentation, or delivery workflows in ChatGPT, Claude, Codex, Cursor, or another MCP client. Never use it for bots, Fleet, deployment, exchange credentials, or trading lifecycle actions.
 metadata:
   spera-contract: ">=1.0 <2.0"
 ---
@@ -27,6 +27,30 @@ These rules bind every workflow that researches, tests, compares, or improves a 
   every run in `integrity.sealTouchingJobs`.
 - If quota or a refusal blocks a run, stop and tell the user. Never fall back to local runs.
 
+## If Spera is not connected yet
+
+Installing Spera does not connect it. When no `spera_*` tool is available, or a call says to sign in, the
+user still has to connect their account. Do not run a diagnostic first, and never answer with a local or
+invented result. Tell them in plain words that one step is left, and give only the steps for their app:
+
+- **Claude (web, desktop, mobile):** open the Spera plugin's page, find Spera under Connectors, choose
+  Connect, then sign in and approve. If Spera was added as a connector, connect it from the connector
+  settings instead.
+  If Claude says Spera "is set up as not requiring sign-in", remove that connector, add it again with
+  `https://api.spera.bot/mcp?mode=authoring`, and choose OAuth.
+- **Claude Code:** run `/mcp`, select the Spera server, choose Authenticate, then approve in the browser.
+- **ChatGPT:** open the Spera app's settings, choose Connect, then sign in and approve.
+- **Cursor:** open Customize, choose Authenticate on the Spera server, approve, then restart Cursor.
+- **Any other client:** open its MCP server settings and sign in to Spera there.
+
+Say that a new user can create a free Spera account on the sign-in page, and that Spera's tools cannot
+place live orders. Ask them to come back and repeat their request; if the tools are still missing, they
+should start a new chat or restart the app. Then stop until they are connected.
+
+Once connected, continue with what the user first asked. If they asked for nothing specific, offer one
+first thing to try: "Build a simple Bitcoin trend strategy, backtest it, and explain the result in plain
+words." Do not start it until they agree.
+
 ## Start with the smallest read
 
 1. Call `spera_context_get` with exactly `{}` to confirm authentication, contract version, granted
@@ -35,8 +59,9 @@ These rules bind every workflow that researches, tests, compares, or improves a 
    Before continuing, compare the required workflow scopes and tools with this response. If the server
    is authenticated but a required scope or tool is absent, treat the client registration or OAuth
    grant as stale—not as proof that Spera does not support the capability. Stop, name the missing
-   scopes/tools, and ask the user to run the repository MCP doctor, synchronize the client registration,
-   restart/reconnect the client, and reauthorize. Never work around a stale grant with direct HTTP.
+   scopes/tools, and ask the user to reconnect and reauthorize Spera: in ChatGPT, disconnect and
+   reconnect the Spera app; in a coding agent, run the repository MCP doctor, synchronize the client
+   registration, and restart the client. Never work around a stale grant with direct HTTP.
 2. Call it again with an explicit `projectId` only when the task is project-specific.
 3. Use `spera_artifacts_search` with the narrowest query and kind. Keep `pageSize` at 20 unless more
    results are necessary.

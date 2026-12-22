@@ -1,12 +1,15 @@
 ---
 name: spera-build-module
-description: Create, edit, fork, repair, compile, and configure reusable Spera graph modules through the remote Spera MCP server. Use when a user asks Claude Code, Codex, or Cursor to build or modify a Spera module. Requires spera-foundations, exact revisions, repair-in-place, and module ports only after a clean compile; never deploys or operates bots.
+description: Create, edit, fork, repair, compile, and configure reusable Spera graph modules through the remote Spera MCP server. Use when a user asks ChatGPT, Claude, Codex, Cursor, or another MCP client to build or modify a Spera module. Requires spera-foundations, exact revisions, repair-in-place, and module ports only after a clean compile; never deploys or operates bots.
 ---
 
 # Build a Spera module
 
 Read and follow `spera-foundations` first. A module is complete only after its graph compiles and its
 exact input/output contract is persisted.
+
+If no `spera_*` tool is available, Spera is installed but not connected. Stop, give the user the connect
+steps for their app from `spera-foundations`, and continue their request once they have signed in.
 
 ## Build or edit
 

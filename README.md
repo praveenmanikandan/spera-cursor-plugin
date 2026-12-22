@@ -1,7 +1,7 @@
 # Spera Agent Plugin
 
 Build, backtest, and document algorithmic trading strategies from your coding agent. Spera packages its
-production MCP server and eight portable Agent Skills as an [Agent Plugin](https://agent-plugins.org/),
+production MCP server and nine portable Agent Skills as an [Agent Plugin](https://agent-plugins.org/),
 with compatibility adapters for **Claude Code**, **Cursor**, and **ChatGPT/Codex**. The same skills and
 the same MCP server back every client, so a workflow you learn in one carries over to the next.
 
@@ -46,7 +46,7 @@ grant attaches. If the server shows **Error** with no Authenticate option, run
 ### ChatGPT / Codex
 
 The repository root contains `.codex-plugin/plugin.json`, the Codex `.app.json` mapping to Spera's
-registered OpenAI app, the eight portable skills, and transparent 512×512 PNG marketplace assets. Point
+registered OpenAI app, the nine portable skills, and transparent 512×512 PNG marketplace assets. Point
 a local Codex marketplace entry at this repository, install `spera` from it, and start a new task.
 
 ### Other Agent Plugins clients
@@ -57,7 +57,7 @@ token storage.
 
 ## What you get
 
-Eight skills that teach the agent the correct order of operations, the recovery paths, and the stopping
+Nine skills that teach the agent the correct order of operations, the recovery paths, and the stopping
 rules — not just the tool schemas:
 
 | Skill | What it does |
@@ -69,11 +69,12 @@ rules — not just the tool schemas:
 | `spera-run-backtest` | Quick and durable deep backtests against an exact revision |
 | `spera-update-project-knowledge` | Revision-safe project Markdown, with protected `STRATEGY.md` proposals |
 | `spera-write-documentation` | Receipt-grounded artifact documentation |
+| `spera-check-before-funding` | Check one exact strategy version against the funding floor you set |
 | `spera-deliver-strategy` | Compose the above into a documented, backtested handoff |
 
 A complete authoring grant exposes **42 MCP tools**.
 
-**Context cost:** roughly 865 tokens of always-on context across the eight skills; each skill costs more
+**Context cost:** roughly 865 tokens of always-on context across the nine skills; each skill costs more
 only when it actually fires. Claude Code shows this in the plugin details view before you install.
 
 ## Scopes it requests
@@ -107,7 +108,9 @@ many connector interfaces drop them, and a grant obtained against the bare URL i
 The header also decides how a tokenless `initialize` is answered. A request that carries it — every
 native plugin config in this repository — gets `401` with the OAuth challenge, which is what makes
 Cursor offer **Authenticate**. A request by URL alone (ChatGPT connectors, tool scanners) gets anonymous
-discovery instead. Keep the header in every `mcp.json`. This
+discovery instead. Keep the header in the root `mcp.json`
+(Cursor), and keep it out of `.claude-plugin/mcp.json`: Claude refuses to save a connector whose header
+name Anthropic has not approved, and the server recognises Claude without it. This
 repository contains no access token, client secret, or exchange credential — OAuth is run by your
 client and the resulting authorization is stored by your client.
 
@@ -115,7 +118,7 @@ client and the resulting authorization is stored by your client.
 
 Claude Code shows a trust warning when you add any third-party marketplace: Anthropic does not verify
 third-party plugins. This repository is the full source of what gets installed — the manifests, the MCP
-endpoint, and all eight skill files are readable above.
+endpoint, and all nine skill files are readable above.
 
 Third-party marketplaces have auto-update **off** by default. To pick up new versions, either enable
 auto-update for the `spera` marketplace in `/plugin` → **Marketplaces**, or refresh manually:
@@ -127,7 +130,7 @@ auto-update for the `spera` marketplace in `/plugin` → **Marketplaces**, or re
 ## Repository layout
 
 - `plugin.json`, `mcp.json` — vendor-neutral Agent Plugins 1.0.0 manifests
-- `skills/` — the eight portable Agent Skills, shared by every client
+- `skills/` — the nine portable Agent Skills, shared by every client
 - `.claude-plugin/` — Claude Code manifest, MCP server file, and single-plugin marketplace
 - `.cursor-plugin/plugin.json` — Cursor listing metadata
 - `.codex-plugin/plugin.json`, `.app.json` — Codex packaging and registered app mapping

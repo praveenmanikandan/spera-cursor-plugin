@@ -10,6 +10,7 @@ const expectedSkills = [
   'spera-build-custom-node',
   'spera-build-module',
   'spera-build-strategy',
+  'spera-check-before-funding',
   'spera-deliver-strategy',
   'spera-foundations',
   'spera-run-backtest',
@@ -254,10 +255,10 @@ const claudeServer = claudeMcp.mcpServers?.spera;
 check(Object.keys(claudeMcp.mcpServers ?? {}).length === 1, 'Claude plugin must declare exactly one MCP server');
 check(claudeServer?.type === 'http', 'Claude MCP transport must be http');
 check(claudeServer?.url === portableServer?.url, 'Claude and portable MCP URLs must match');
-check(claudeServer?.headers?.['X-Spera-MCP-Mode'] === 'authoring', 'Claude MCP mode header must be authoring');
-check(Object.keys(claudeServer?.headers ?? {}).length === 1, 'Claude MCP headers must not contain credentials or extra values');
+// claude.ai refuses to save a connector with a header name Anthropic has not approved.
+check(claudeServer?.headers === undefined, 'Claude MCP config must not send custom headers');
 check(
-  Object.keys(claudeServer ?? {}).every((field) => ['type', 'url', 'headers'].includes(field)),
+  Object.keys(claudeServer ?? {}).every((field) => ['type', 'url'].includes(field)),
   'Claude MCP server contains unsupported fields',
 );
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.5 - 2026-12-23
+
+- **Claude can connect.** The Claude server file no longer sends `X-Spera-MCP-Mode`. Claude copied the
+  header into its Add custom connector dialog and rejected it ("This header name isn't approved"), so
+  connecting from the plugin page failed. The server recognises Claude without it. Cursor keeps it.
+- Every skill now says what to do when Spera is installed but not connected, with steps for each app,
+  and offers one first strategy to try. `/spera-connect` starts there instead of with a diagnostic.
+- Add `spera-check-before-funding` and sync the other skills with the current server.
+- Versions 1.1.3 and 1.1.4 were never published.
+
 ## 1.1.2 - 2026-09-16
 
 - **Cursor can sign in.** Cursor desktop decides a server needs sign-in only from a `401` on
