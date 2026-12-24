@@ -1,22 +1,32 @@
 {
   "name": "spera",
-  "version": "1.1.6",
-  "license": "MIT",
-  "description": "Build, inspect, and backtest Spera trading strategies from Cursor.",
-  "author": {
-    "name": "Spera",
-    "email": "support@spera.bot"
-  },
+  "version": "1.2.0",
+  "description": "Build, compile, backtest, and document crypto trading strategies on Spera. Never places trades or deploys bots.",
   "homepage": "https://www.spera.bot/handbook",
   "repository": "https://github.com/praveenmanikandan/spera-cursor-plugin",
+  "license": "MIT",
   "keywords": [
+    "spera",
     "trading",
     "strategy",
     "backtesting",
     "crypto",
     "mcp"
   ],
-  "logo": "assets/logo.png",
+  "displayName": "Spera",
+  "author": {
+    "name": "Spera",
+    "email": "ceo@spera.bot"
+  },
+  "category": "integrations",
+  "tags": [
+    "finance",
+    "trading",
+    "backtesting",
+    "mcp"
+  ],
+  "logo": "assets/logo-tile.png",
   "skills": "skills/",
+  "commands": "commands/",
   "mcpServers": "mcp.json"
 }

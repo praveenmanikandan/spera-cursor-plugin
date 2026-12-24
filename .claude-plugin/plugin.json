@@ -1,24 +1,29 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "spera",
-  "version": "1.1.6",
-  "description": "Build, inspect, backtest, and document Spera trading strategies from Claude Code.",
+  "version": "1.2.0",
+  "description": "Build, compile, backtest, and document crypto trading strategies on Spera. Never places trades or deploys bots.",
   "author": {
     "name": "SPERO SPERA PRIVATE LIMITED",
-    "email": "support@spera.bot",
+    "email": "ceo@spera.bot",
     "url": "https://www.spera.bot"
   },
   "homepage": "https://www.spera.bot/handbook",
   "repository": "https://github.com/praveenmanikandan/spera-cursor-plugin",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.spera.bot/privacy",
   "keywords": [
+    "spera",
     "trading",
     "strategy",
     "backtesting",
     "crypto",
     "mcp"
   ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.spera.bot/docs/mcp",
+  "supportUrl": "https://www.spera.bot/docs/mcp",
+  "privacyPolicyUrl": "https://www.spera.bot/privacy",
+  "termsOfServiceUrl": "https://www.spera.bot/terms",
   "skills": "./skills/",
   "commands": "./commands/",
   "mcpServers": {

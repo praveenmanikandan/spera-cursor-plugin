@@ -35,6 +35,11 @@ user can share it and anyone can check it.
    holds the grade down); each entry of `verdict.policy.failed` with its message; then
    `verdict.nextActions` in order.
 
+To answer "what grade does it have?" without issuing anything, call `spera_funding_verdict_get` with the
+`strategyId`: it lists that strategy's verdicts, newest first, each with its status and version. Pass a
+`verdictId` instead to read one in full. Issue a fresh verdict only when none is `active` for the version
+the user means.
+
 ## Read the outcome
 
 - `policy.status: meets` — say the version **meets the floor the user set**, and give the user

@@ -33,8 +33,12 @@ steps for their app from `spera-foundations`, and continue their request once th
 
 ## Choose quick or deep
 
-- Use `spera_backtest_quick_run` only for a bounded caller-supplied candle set when a synchronous answer
-  is useful. It returns compact metrics and counts, not a durable paginated result set.
+- When the user asks for "a quick backtest" and gave no candles, they mean a short one: use
+  `spera_backtest_deep_start` over a recent range (about 3 months on 1h bars, 1 year on 4h or 1d), and
+  say which range you used. Spera supplies the data.
+- Use `spera_backtest_quick_run` only when the user already gave you the candles. Never fetch candles
+  from an exchange or website to feed it. It returns compact metrics and counts, not a durable paginated
+  result set.
 - Use `spera_backtest_deep_start` for server-resolved historical data, long ranges, reconnectable work,
   or exact trade/equity inspection. Mint one idempotency key. Reuse it only for a byte-identical retry
   whose outcome is unknown; a dedupe hit must retain the returned job ID.
@@ -202,6 +206,8 @@ Do not confuse it with a branch sweep. `spera_backtest_compare_start` answers "w
 is best?" and returns N separately ranked series over one shared symbol. A portfolio answers "what do
 these do together?", and each leg may trade its own symbol and timeframe.
 
+0. To work on an existing book, find it with `spera_portfolio_list`, then read its legs and revision with
+   `spera_portfolio_get`. Create a new one only when the user asks for a new one.
 1. Build the book with `spera_portfolio_create`. The same `strategyId` may appear on several legs with
    different `strategyVersion.branchId` — that is how one strategy is held across its variants. Give
    `branchId` alone and the branch head is pinned to an immutable commit at write time and echoed back;

@@ -33,6 +33,21 @@ steps for their app from `spera-foundations`, and continue their request once th
 4. Stop after the `project_document_applied` receipt. On conflict, refresh the exact document and state;
    never overwrite blindly. Reuse an idempotency key only for a byte-identical uncertain retry.
 
+## Restore an earlier version of a file
+
+1. Call `spera_project_document_get` with `revisions: true` to list the file's versions, newest first, and
+   let the user choose one.
+2. Call `spera_project_document_apply` with `restoreRevision`, the current `expectedRevision`, and no
+   `content`. The restore becomes a new version, so nothing is lost. `INSTRUCTIONS.md` cannot be restored
+   this way: propose the earlier text instead.
+
+## Rename or tidy a Project
+
+Use `spera_project_update` only when the user asks. It changes `name` or `description`, or takes modules and
+custom nodes out of the Project with `removeResources`. A removed resource stays in the user's library.
+Adding one needs no call, because saving a strategy that uses it joins it. This tool needs
+`spera:artifact:write`. Deleting a Project stays the user's action in Spera.
+
 ## Protect INSTRUCTIONS.md
 
 Never send `INSTRUCTIONS.md` through the ordinary apply tool. Read its exact revision, then call

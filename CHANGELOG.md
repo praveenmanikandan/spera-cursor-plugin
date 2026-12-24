@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0 - 2026-12-24
+
+- **The skills know the newer tools.** Start from a Spera Classic or copy a public strategy, module, or
+  custom node; see what a strategy depends on, or which strategies share a module, before changing it;
+  read a branch's history, rename a branch, or change the default; restore an earlier version of a Project
+  file; rename a Project; list portfolios and funding verdicts.
+- **No more pointless reconnecting.** When a skill named a tool the server does not have yet, the assistant
+  blamed the sign-in and asked for a reconnect that could not help. It now says the step is not available
+  yet and carries on. A missing permission still asks for a new sign-in.
+- **Grok:** connect steps for Grok Bot, Grok Build, and grok.com.
+- **Codex now gets the Spera server.** Earlier releases installed the skills in Codex CLI without the server,
+  so there was nothing to sign in to.
+- **ChatGPT and Codex:** the settings moved into the root `plugin.json`, where OpenAI now reads them, and
+  Codex can add this repository as a marketplace.
+- **Cursor:** a marketplace file for **Import from GitHub**, and an icon that reads on light and dark.
+- **Gemini CLI:** an extension file.
+- **Claude:** the directory listing now carries the Spera logo and links to the docs, support, and terms.
+- Contact is now ceo@spera.bot in every manifest and document.
+- Every client's manifest now comes from one source, so versions and addresses cannot differ. The README no
+  longer quotes tool counts.
+
 ## 1.1.6 - 2026-12-23
 
 - **Meets the Claude plugin directory's rules.** The directory refused 1.1.5. The plugin now contains no

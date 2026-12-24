@@ -19,6 +19,8 @@ steps for their app from `spera-foundations`, and continue their request once th
    the intended project to `spera_artifact_get`; use its returned `projectId` and current revision for
    every mutation. If it is read-only, fork only when the user asked to edit it and continue on the
    returned owned ID.
+   Before changing an existing module, call `spera_artifact_dependencies_get` with `kind: "module"` and
+   tell the user which of their strategies use it. If `truncated` is true, say the list may be incomplete.
 4. Call `spera_module_create` or `spera_module_patch` with the minimum graph operations and a fresh
    idempotency key. Every `add_node` payload includes `id`, `type`, `category`, and `config`; every
    `add_edge` payload includes `id`, `source`, `target`, and exact catalog port handles when wiring.

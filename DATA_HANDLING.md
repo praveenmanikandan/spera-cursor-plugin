@@ -14,5 +14,5 @@ does not use plugin content or client user data received through this integratio
 learning models. Account controls, retention, and deletion requests are governed by the
 [Spera privacy policy](https://www.spera.bot/privacy) and [terms](https://www.spera.bot/terms).
 
-Report privacy or security concerns to `support@spera.bot`. Do not send tokens, private keys, exchange
+Report privacy or security concerns to `ceo@spera.bot`. Do not send tokens, private keys, exchange
 credentials, or unnecessary private project data in support messages or public issues.

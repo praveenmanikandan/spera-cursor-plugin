@@ -39,8 +39,16 @@ invented result. Tell them in plain words that one step is left, and give only t
   If Claude says Spera "is set up as not requiring sign-in", remove that connector, add it again with
   `https://api.spera.bot/mcp?mode=authoring`, and choose OAuth.
 - **Claude Code:** run `/mcp`, select the Spera server, choose Authenticate, then approve in the browser.
-- **ChatGPT:** open the Spera app's settings, choose Connect, then sign in and approve.
-- **Cursor:** open Customize, choose Authenticate on the Spera server, approve, then restart Cursor.
+  Where `/mcp` is not available, run `claude mcp login plugin:spera:spera` in a terminal.
+- **ChatGPT:** open the Spera app's settings, choose Connect, then sign in and approve. Codex inside the
+  ChatGPT app uses the same steps.
+- **Codex CLI:** run `codex mcp login spera`, then approve in the browser.
+- **Cursor:** open Customize, choose Authenticate on the Spera server, approve, then restart Cursor. Grok
+  Build uses the same steps.
+- **Grok Bot:** open Connect apps, find Spera, then sign in and approve. Grok Bot uses the plugins of the
+  Cursor account it is signed in with, so install Spera there first.
+- **Grok (grok.com):** open grok.com/connectors, choose New Connector, then Custom, enter
+  `https://api.spera.bot/mcp?mode=authoring`, then sign in and approve.
 - **Any other client:** open its MCP server settings and sign in to Spera there.
 
 Say that a new user can create a free Spera account on the sign-in page, and that Spera's tools cannot
@@ -56,12 +64,19 @@ words." Do not start it until they agree.
 1. Call `spera_context_get` with exactly `{}` to confirm authentication, contract version, granted
    scopes, tools, limits, and the user's visible projects. `pagination` is returned output, never an
    input field. If another project page is needed, pass only its `nextCursor` as `cursor` plus `pageSize`.
-   Before continuing, compare the required workflow scopes and tools with this response. If the server
-   is authenticated but a required scope or tool is absent, treat the client registration or OAuth
-   grant as stale—not as proof that Spera does not support the capability. Stop, name the missing
-   scopes/tools, and ask the user to reconnect and reauthorize Spera: in ChatGPT, disconnect and
-   reconnect the Spera app; in a coding agent, run the repository MCP doctor, synchronize the client
-   registration, and restart the client. Never work around a stale grant with direct HTTP.
+   Before continuing, compare the required workflow scopes and tools with this response, and tell the
+   two gaps apart:
+   - **A required scope is absent:** the sign-in is stale. Stop, name the missing scopes, and ask the
+     user to reconnect: in ChatGPT, disconnect and reconnect the Spera app; in any other client, remove
+     Spera's sign-in, sign in again, then restart the client.
+   - **Every required scope is granted but this response does not list a tool a skill names:** this
+     Spera server does not offer it yet. Reconnecting cannot add it, so do not ask for that. Say the
+     step is not available from here yet, point to the same action in the Spera app, and continue with
+     the parts you can do.
+   - **This response lists the tool but your client does not show it:** the client is holding an old
+     tool list. Ask the user to refresh Spera's tools or restart the client.
+
+   Never work around either gap with direct HTTP.
 2. Call it again with an explicit `projectId` only when the task is project-specific.
 3. Use `spera_artifacts_search` with the narrowest query and kind. Keep `pageSize` at 20 unless more
    results are necessary.
@@ -99,6 +114,19 @@ words." Do not start it until they agree.
 - `projects: []` means there is no existing Project to edit. It does not block a clear strategy-create
   request, because `spera_strategy_create` establishes the new Project after a clean compile.
 
+## Pick the skill for the job
+
+| The user wants to | Use |
+| --- | --- |
+| Start from a Classic or a public strategy, or build, change, or branch a strategy | `spera-build-strategy` |
+| Build a reusable block of nodes | `spera-build-module` |
+| Write a node Spera does not have | `spera-build-custom-node` |
+| Test, compare, or run a version forward, use a portfolio, or read records | `spera-run-backtest` |
+| Know whether a version meets the floor they set | `spera-check-before-funding` |
+| Read or write a Project's files, or rename a Project | `spera-update-project-knowledge` |
+| Document an artifact | `spera-write-documentation` |
+| Do all of it as one handoff | `spera-deliver-strategy` |
+
 ## Respect authorization and revisions
 
 - Request only `spera:context:read`, `spera:artifact:read`, and the minimum explicit mutation scopes:
@@ -110,8 +138,8 @@ words." Do not start it until they agree.
 - Treat a not-found response as authoritative. Do not probe neighboring or fabricated IDs.
 - Keep exact artifact IDs, revisions, workflow IDs, and receipts in summaries and handoffs. Never claim
   compile or persistence without the matching receipt.
-- If capabilities omit a tool after the current client profile and OAuth grant are verified, the
-  operation is unsupported. Do not invent an HTTP call around MCP.
+- A skill can be newer than the server it talks to. Use a tool or an input field only when the server
+  lists it. Never invent an HTTP call around MCP.
 
 ## Follow server-directed recovery
 
@@ -149,8 +177,7 @@ Stop and direct the user to the Spera application when asked to start, stop, pau
 bot; operate Fleet; use exchange credentials; or perform live/paper trading lifecycle actions. No MCP
 tool or OAuth scope exists for those operations.
 
-This release supports strategy/module graph authoring, module-port configuration, custom-node authoring,
-bounded exact-revision backtests, revision-safe Project Knowledge, and receipt-grounded artifact
-documentation through dedicated skills. Backtest completion and strategy delivery are not deployment
+Deleting anything, publishing, and changing the funding floor also stay the user's own actions in Spera.
+Use the dedicated skill for each kind of work. Backtest completion and strategy delivery are not deployment
 authorization. Explain the boundary plainly and return exact artifact, document, workflow, and job IDs
 when available.

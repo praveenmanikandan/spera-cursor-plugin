@@ -1,0 +1,13 @@
+{
+  "name": "spera",
+  "version": "1.2.0",
+  "description": "Build, compile, backtest, and document crypto trading strategies on Spera. Never places trades or deploys bots.",
+  "mcpServers": {
+    "spera": {
+      "httpUrl": "https://api.spera.bot/mcp?mode=authoring",
+      "headers": {
+        "X-Spera-MCP-Mode": "authoring"
+      }
+    }
+  }
+}

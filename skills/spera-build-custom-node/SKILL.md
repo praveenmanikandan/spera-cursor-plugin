@@ -19,13 +19,16 @@ steps for their app from `spera-foundations`, and continue their request once th
    selected names with `spera_sdk_symbol_get`, in batches of at most ten. Never invent an SDK symbol.
 3. Produce one complete structured plan: ports, config defaults, state fields, lifecycle flags, start and
    update bodies, warmup condition, and one expression for every output. Use only SDK symbols whose exact
-   details were fetched.
+   details were fetched. The name must be snake_case and start with a lowercase letter (`candle_range`);
+   if the user gave another form, convert it, keep theirs in the description, and tell them.
 4. For a create, call `spera_custom_node_create` once with mode `create`, the context token, and a fresh
    idempotency key. Continue on the returned artifact ID; never recreate the draft to repair it.
 5. For an edit, resolve the exact target with `spera_artifacts_search`. If `projectIds` contains multiple
    projects, pass the intended project to `spera_artifact_get`; retain the returned authoritative
    `projectId`. Then call `spera_custom_node_plan_get` to obtain the canonical plan, source revision,
-   source map, per-field hashes, and refreshed state token.
+   source map, per-field hashes, and refreshed state token. Before changing the node, call
+   `spera_artifact_dependencies_get` with `kind: "custom_node"` and tell the user which of their strategies
+   use it. If `truncated` is true, say the list may be incomplete.
 
 ## Edit, compile, and repair
 

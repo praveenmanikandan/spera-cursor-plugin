@@ -1,0 +1,17 @@
+{
+  "name": "spera",
+  "owner": {
+    "name": "SPERO SPERA PRIVATE LIMITED",
+    "email": "ceo@spera.bot"
+  },
+  "metadata": {
+    "description": "Spera's official plugin for Cursor and Grok Bot."
+  },
+  "plugins": [
+    {
+      "name": "spera",
+      "source": "./",
+      "description": "Build, compile, backtest, and document crypto trading strategies on Spera. Never places trades or deploys bots."
+    }
+  ]
+}
